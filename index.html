@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Farmer Data Collection Form</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f4f8;
+            padding: 20px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #2c3e50;
+        }
+
+        form {
+            max-width: 700px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        fieldset {
+            margin-bottom: 20px;
+            border: 1px solid #ccc;
+            padding: 15px;
+            border-radius: 5px;
+        }
+
+        legend {
+            font-weight: bold;
+            color: #2c3e50;
+        }
+
+        label {
+            display: block;
+            margin-top: 10px;
+            color: #34495e;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            border-radius: 4px;
+            border: 1px solid #ccc;
+        }
+
+        input[type="radio"] {
+            width: auto;
+            margin-right: 5px;
+        }
+
+        button {
+            background-color: #27ae60;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            width: 100%;
+        }
+
+        button:hover {
+            background-color: #219150;
+        }
+
+        .radio-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Farmer Data Collection Form</h2>
+
+<form id="farmerForm" onsubmit="return validateForm()">
+
+    <!-- Personal Details -->
+    <fieldset>
+        <legend>Personal Details</legend>
+
+        <label for="name">Name*:</label>
+        <input type="text" id="name" name="name" pattern="[A-Za-z\s]{3,50}" title="Only letters and spaces, min 3 characters" required>
+
+        <label for="age">Age*:</label>
+        <input type="number" id="age" name="age" min="18" max="100" required>
+
+        <label for="sex">Sex*:</label>
+        <select id="sex" name="sex" required>
+            <option value="">--Select--</option>
+            <option value="male">Male</option>
+            <option value="female">Female</option>
+            <option value="other">Other</option>
+        </select>
+
+        <label>Registered in Cooperative:</label>
+        <div class="radio-group">
+            <label><input type="radio" name="cooperative" value="Yes"> Yes</label>
+            <label><input type="radio" name="cooperative" value="No"> No</label>
+        </div>
+    </fieldset>
+
+    <!-- Farm Details -->
+    <fieldset>
+        <legend>Farm Details</legend>
+
+        <label for="farmSize">Farm Size (Acres/Hectares)*:</label>
+        <input type="number" id="farmSize" name="farmSize" min="0.1" step="0.1" required>
+
+        <label for="crops">Type of Crops:</label>
+        <select id="crops" name="crops" multiple>
+            <option value="rice">Rice</option>
+            <option value="wheat">Wheat</option>
+            <option value="pulses">Pulses</option>
+            <option value="sugarcane">Sugarcane</option>
+            <option value="vegetables">Vegetables</option>
+        </select>
+    </fieldset>
+
+    <!-- Water Source -->
+    <fieldset>
+        <legend>Water Source</legend>
+
+        <label for="naturalWater">Natural Source of Water:</label>
+        <input type="text" id="naturalWater" name="naturalWater">
+
+        <label for="artificialWater">Artificial Source of Water:</label>
+        <input type="text" id="artificialWater" name="artificialWater">
+    </fieldset>
+
+    <!-- Pump & Usage -->
+    <fieldset>
+        <legend>Pump & Usage</legend>
+
+        <label for="pumpType">Type of Pump*:</label>
+        <select id="pumpType" name="pumpType" required>
+            <option value="">--Select--</option>
+            <option value="diesel">Diesel Pump</option>
+            <option value="solar">Solar Pump</option>
+            <option value="electric">Electric Pump</option>
+        </select>
+
+        <label>Pump Sharing Status:</label>
+        <div class="radio-group">
+            <label><input type="radio" name="pumpShare" value="Yes"> Yes</label>
+            <label><input type="radio" name="pumpShare" value="No"> No</label>
+        </div>
+
+        <label>Rental Basis Status:</label>
+        <div class="radio-group">
+            <label><input type="radio" name="rentalStatus" value="Yes" onclick="toggleRental(true)"> Yes</label>
+            <label><input type="radio" name="rentalStatus" value="No" onclick="toggleRental(false)"> No</label>
+        </div>
+
+        <div id="rentalDetailsContainer" style="display: none;">
+            <label for="rentalDetails">Rental Details / Challenges:</label>
+            <textarea id="rentalDetails" name="rentalDetails" rows="4"></textarea>
+        </div>
+    </fieldset>
+
+    <!-- Service & Maintenance -->
+    <fieldset>
+        <legend>Service & Maintenance</legend>
+
+        <label for="lastService">Last Service Date:</label>
+        <input type="date" id="lastService" name="lastService">
+    </fieldset>
+
+    <button type="submit">Submit</button>
+</form>
+
+<script>
+    function toggleRental(show) {
+        const container = document.getElementById('rentalDetailsContainer');
+        container.style.display = show ? 'block' : 'none';
+    }
+
+    function validateForm() {
+        const rentalStatus = document.querySelector('input[name="rentalStatus"]:checked');
+        const rentalDetails = document.getElementById('rentalDetails').value.trim();
+
+        if (rentalStatus && rentalStatus.value === 'Yes' && rentalDetails.length < 5) {
+            alert("Please enter rental details or challenges (minimum 5 characters).");
+            document.getElementById('rentalDetails').focus();
+            return false;
+        }
+
+        return true;
+    }
+</script>
+
+</body>
+</html>
